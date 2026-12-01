@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jessica Belcher | Cornell University, Applied Economics and Management</title>
+<meta name="description" content="Jessica Belcher is a Cornell University student in Applied Economics and Management (expected May 2027) with experience in investment banking, student investing, and finance operations.">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #4a5563;
+    --paper: #ffffff;
+    --mist: #f3f5f7;
+    --line: #d9dee4;
+    --accent: #b31b1b;
+    --accent-dark: #8f1515;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-dark); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 4px; z-index: 100; }
+  .skip:focus { left: 8px; color: #fff; }
+
+  /* ---------- Sticky nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .brand:hover { color: var(--ink); }
+  .nav nav { min-width: 0; flex: 0 1 auto; }
+  .nav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav li a {
+    display: block; padding: 8px 12px; font-size: .9rem; font-weight: 500;
+    color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .nav li a:hover { color: var(--ink); }
+  .nav li a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  @media (max-width: 640px) {
+    .brand { display: none; }
+    .nav nav { flex: 1 1 auto; }
+    .nav ul { margin: 0 auto; width: max-content; max-width: 100%; }
+    .nav .wrap { padding: 0 4px; }
+    .nav li a { padding: 8px 9px; font-size: .88rem; }
+    .nav ul { gap: 0; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 40px 0 48px; }
+  .hero .wrap { display: grid; gap: 28px; justify-items: center; text-align: center; }
+  .photo {
+    position: relative; width: 168px; height: 168px; border-radius: 50%;
+    overflow: hidden; background: var(--mist); border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform: scale(1.5); transform-origin: 50% 48%; }
+  .photo .fallback {
+    display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 3rem; color: var(--accent); background: var(--mist);
+  }
+  .photo.no-img img { display: none; }
+  .photo.no-img .fallback { display: flex; }
+  .hero h1 { font-size: clamp(2.4rem, 9vw, 3.75rem); letter-spacing: -0.01em; }
+  .hero .title { margin-top: 10px; font-size: 1.15rem; color: var(--ink); }
+  .hero .meta { margin-top: 4px; color: var(--muted); }
+  .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: .95rem;
+    text-decoration: none; border: 2px solid var(--accent); min-height: 44px;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+  .btn.secondary { background: var(--paper); color: var(--accent); }
+  .btn.secondary:hover { background: var(--mist); color: var(--accent-dark); }
+
+  @media (min-width: 760px) {
+    .hero { padding: 72px 0 80px; }
+    .hero .wrap { grid-template-columns: 1fr 300px; align-items: center; gap: 56px; text-align: left; justify-items: stretch; }
+    .hero .text { order: 1; }
+    .photo { order: 2; width: 300px; height: 375px; border-radius: 6px; border-width: 0; box-shadow: 14px 14px 0 var(--accent); justify-self: center; }
+    .photo img { object-position: 50% 35%; transform: none; }
+    .actions { justify-content: flex-start; }
+  }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 56px 0; border-top: 1px solid var(--line); }
+  section.block.alt { background: var(--mist); }
+  .block h2 { font-size: 1.7rem; margin-bottom: 24px; }
+  .block h3.sub { font-size: 1.2rem; margin: 40px 0 8px; color: var(--muted); font-weight: 500; }
+
+  .about p { max-width: 62ch; font-size: 1.08rem; }
+  .about p + p { margin-top: 14px; }
+
+  /* Experience: dates are information, so they get their own column */
+  .entry { display: grid; gap: 4px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .entry:first-of-type { border-top: 0; }
+  .when { color: var(--muted); font-size: .92rem; }
+  .entry h3 { font-size: 1.15rem; }
+  .role { font-weight: 600; margin-top: 2px; }
+  .where { color: var(--muted); font-weight: 400; }
+  .entry ul { margin-top: 8px; }
+  .entry li { position: relative; padding-left: 18px; margin-top: 6px; max-width: 62ch; }
+  .entry li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  @media (min-width: 760px) {
+    .entry { grid-template-columns: 190px 1fr; gap: 0 32px; }
+    .when { padding-top: 4px; }
+  }
+
+  /* Education */
+  .edu { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .edu { grid-template-columns: 1fr 1fr; } }
+  .edu article { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 20px; }
+  .edu h3 { font-size: 1.2rem; }
+  .edu .degree { margin-top: 6px; font-weight: 600; }
+  .edu p.line { color: var(--muted); margin-top: 4px; }
+  .edu .gpa { margin-top: 10px; font-weight: 600; }
+
+  /* Skills tag grid */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: .95rem; }
+  .skills h3.sub { margin-top: 32px; }
+
+  /* Contact */
+  .contact p.lead { max-width: 56ch; margin-bottom: 20px; }
+  .contact dl { margin: 0; display: grid; gap: 14px; }
+  .contact dt { font-weight: 600; }
+  .contact dd { margin: 0; overflow-wrap: anywhere; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 calc(24px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Jessica Belcher</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div class="photo" id="photo">
+        <img src="profile.jpg" width="1720" height="2576" alt="Portrait of Jessica Belcher in a black blazer and ivory blouse">
+        <div class="fallback" aria-hidden="true">JB</div>
+      </div>
+      <div class="text">
+        <h1>Jessica Belcher</h1>
+        <p class="title">Applied Economics and Management student at Cornell University</p>
+        <p class="meta">Dyson School, SC Johnson College of Business. Graduating May 2027.</p>
+        <div class="actions">
+          <a class="btn primary" href="resume.pdf">View resume (PDF)</a>
+          <a class="btn secondary" href="mailto:Jeb526@cornell.edu">Email me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt about" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I’m a Cornell student in Applied Economics and Management at the Dyson School, graduating in May 2027 with a 3.71 GPA. My finance experience spans middle-market hospitality M&amp;A, student investment organizations, and managing a $150,000+ chapter budget.</p>
+      <p>Before Cornell, I competed internationally as a wakesurfer and won the 2023 Nautique Boats National Championship.</p>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+
+      <article class="entry">
+        <p class="when">June 2025 – August 2025</p>
+        <div>
+          <h3>GuideBoat Advisors</h3>
+          <p class="role">Incoming Investment Banking Summer Analyst <span class="where">· Charlotte, NC</span></p>
+          <ul>
+            <li>Assist in financial modeling, research, and deal execution in middle-market hospitality mergers and acquisitions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="when">April 2024 – Present</p>
+        <div>
+          <h3>Kappa Delta Sorority, Omega Chi Chapter</h3>
+          <p class="role">Vice President of Finance, Executive Board <span class="where">· Ithaca, NY</span></p>
+          <ul>
+            <li>Manage chapter fiscal operations of $150,000+, ensuring budget adherence, IRS compliance, and reporting accuracy.</li>
+            <li>Lead the budgeting committee in developing the dues structure and annual budget, promoting fiscal transparency.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="when">June 2019 – August 2024</p>
+        <div>
+          <h3>CORE Equipment Leasing – Heavy Equipment</h3>
+          <p class="role">Special Projects &amp; Operations Assistant <span class="where">· Antioch, CA</span></p>
+          <ul>
+            <li>Conducted a comprehensive overhead cost analysis to optimize labor expenses and operational efficiency.</li>
+            <li>Integrated heavy equipment rental software and automated machine safety inspections for 300+ tractors.</li>
+          </ul>
+        </div>
+      </article>
+
+      <h3 class="sub">Leadership and activities</h3>
+
+      <article class="entry">
+        <p class="when">September 2023 – Present</p>
+        <div>
+          <h3>Cayuga Capital</h3>
+          <p class="role">Vice President of Operations <span class="where">· Finance student organization, Ithaca, NY</span></p>
+          <ul>
+            <li>Elected 1 of 6 executive board members; oversee recruitment operations and update the alumni database.</li>
+            <li>Deliver investment pitches across the industrial, real estate, and technology sectors.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="when">September 2023 – Present</p>
+        <div>
+          <h3>The Mutual Investment Club of Cornell</h3>
+          <p class="role">General Body Member <span class="where">· Finance student organization, Ithaca, NY</span></p>
+          <ul>
+            <li>Practice basic financial models and build M&amp;A valuation skills.</li>
+            <li>Contribute to the largest and oldest Cornell student investment fund, managing over $100,000 in assets.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="when">February 2025 – August 2025</p>
+        <div>
+          <h3>Girls Who Invest</h3>
+          <p class="role">Online Intensive Scholar <span class="where">· Ithaca, NY</span></p>
+          <ul>
+            <li>Participate in a highly selective finance education series from CFA Institute, Wall Street Prep, and Wharton Online.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="when">May 2020 – August 2024</p>
+        <div>
+          <h3>Competitive Wakesurfing</h3>
+          <p class="role">Professional Athlete <span class="where">· Discovery Bay, CA</span></p>
+          <ul>
+            <li>Competed internationally in 30+ ranked women’s wakesurfing competitions, alongside 3,000+ competitors.</li>
+            <li>Placed 1st at the 2023 Nautique Boats National Championship and 4th at the 2022 CWSA World Championship.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block alt" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu">
+        <article>
+          <h3>Cornell University</h3>
+          <p class="line">SC Johnson College of Business, The Charles H. Dyson School of Applied Economics and Management</p>
+          <p class="degree">B.S. candidate, Applied Economics and Management</p>
+          <p class="line">Ithaca, NY. Expected graduation May 2027.</p>
+          <p class="gpa">GPA 3.71 / 4.0</p>
+        </article>
+        <article>
+          <h3>Carondelet High School</h3>
+          <p class="degree">High School Diploma</p>
+          <p class="line">Concord, CA. August 2019 – May 2023.</p>
+          <p class="line">Valedictorian Finalist; California Girls State Representative.</p>
+          <p class="gpa">GPA 4.46 / 4.0</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block skills" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <ul class="tags" aria-label="Skills">
+        <li>Capital IQ</li>
+        <li>Microsoft Excel</li>
+        <li>Microsoft PowerPoint</li>
+        <li>Microsoft Word</li>
+        <li>Samsara Fleet Operations Manager</li>
+      </ul>
+      <h3 class="sub">Interests</h3>
+      <ul class="tags" aria-label="Interests">
+        <li>Alpine skiing</li>
+        <li>Boating</li>
+        <li>Hiking</li>
+        <li>NFL football</li>
+        <li>Offshore fishing</li>
+        <li>Running</li>
+        <li>Wakesurfing and watersports</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lead">The best way to reach me is by email or LinkedIn. My resume is available to download.</p>
+      <dl>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:Jeb526@cornell.edu">Jeb526@cornell.edu</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/jessica-e-belcher" target="_blank" rel="noopener">linkedin.com/in/jessica-e-belcher</a></dd>
+        </div>
+        <div>
+          <dt>Resume</dt>
+          <dd><a href="resume.pdf">Download resume (PDF)</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jessica Belcher</div>
+</footer>
+
+<script>
+  // Photo fallback: if profile.jpg fails to load, show initials instead.
+  (function () {
+    var box = document.getElementById('photo');
+    var img = box.querySelector('img');
+    function fail() { box.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  })();
+
+  // Highlight the nav link for the section in view.
+  (function () {
+    var links = document.querySelectorAll('.nav li a');
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var ids = Object.keys(map);
+    function update() {
+      var current = null;
+      var line = 80;
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = ids[ids.length - 1];
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      if (current) {
+        map[current].setAttribute('aria-current', 'true');
+        var list = map[current].closest('ul');
+        list.scrollLeft = map[current].offsetLeft - (list.clientWidth - map[current].offsetWidth) / 2;
+      }
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>
